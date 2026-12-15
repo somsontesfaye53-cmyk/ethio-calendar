@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Converter | ETHIO CALENDAR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #062c23;
+    --green-light: #0d4938;
+    --gold: #d9b45b;
+    --cream: #f6f0df;
+    --muted: #b9c9bf;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', 'Noto Sans Ethiopic', sans-serif;
+    background: var(--green);
+    color: var(--cream);
+    min-height: 100vh;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    border-bottom: 1px solid rgba(217,180,91,.2);
+    background: rgba(4,30,24,.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--gold);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.language-btn {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 9px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: var(--gold);
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 35px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 6vw, 60px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.converter-container {
+    max-width: 1050px;
+    margin: 35px auto 90px;
+    padding: 0 20px;
+}
+
+.converter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.converter-card {
+    background: linear-gradient(145deg, #104635, #082b23);
+    border: 1px solid rgba(217,180,91,.25);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.18);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.converter-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.card-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--cream);
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(217,180,91,.3);
+    background: #06271f;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 22px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--gold);
+}
+
+.convert-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: var(--gold);
+    color: #102b20;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+    font-family: inherit;
+}
+
+.convert-btn:hover {
+    background: #f0cf7c;
+    transform: translateY(-2px);
+}
+
+.result {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    border: 1px solid rgba(217,180,91,.45);
+    background: rgba(0,0,0,.17);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.result small {
+    color: var(--muted);
+    display: block;
+    margin-bottom: 12px;
+}
+
+.result h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.result p {
+    color: var(--cream);
+    font-size: 14px;
+}
+
+.copy-btn {
+    margin-top: 17px;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 9px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.info {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 75px;
+    padding: 30px;
+    border-top: 1px solid rgba(217,180,91,.25);
+}
+
+.info h2 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+}
+
+.info p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid rgba(217,180,91,.2);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+@media(max-width: 750px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #062c23;
+        padding: 25px;
+        flex-direction: column;
+        border-bottom: 1px solid var(--gold);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .converter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .converter-card {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html" class="logo">ETHIO CALENDAR</a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="index.html" data-i18n="home">Home</a>
+        <a href="calendar.html" data-i18n="calendar">Calendar</a>
+        <a href="converter.html" class="active" data-i18n="converter">Converter</a>
+        <a href="holidays.html" data-i18n="holidays">Holidays</a>
+        <button class="language-btn" onclick="toggleLanguage()" id="languageButton">አማርኛ</button>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">BRIDGING TWO CALENDARS</div>
+
+    <h1>
+        <span data-i18n="titleFirst">Date</span>
+        <span data-i18n="titleSecond">Converter</span>
+    </h1>
+
+    <p data-i18n="description">
+        Easily convert dates between the Gregorian and Ethiopian calendar systems.
+    </p>
+</header>
+
+<main class="converter-container">
+
+    <div class="converter-grid">
+
+        <!-- Gregorian to Ethiopian -->
+
+        <section class="converter-card">
+            <div class="card-icon">🌍</div>
+
+            <h2 data-i18n="gregorianTitle">Gregorian to Ethiopian</h2>
+
+            <p class="card-description" data-i18n="gregorianDescription">
+                Enter a Gregorian date to discover its Ethiopian calendar equivalent.
+            </p>
+
+            <label for="gregorianDate" data-i18n="selectGregorian">
+                Select Gregorian Date
+            </label>
+
+            <input type="date" id="gregorianDate">
+
+            <button class="convert-btn" onclick="convertToEthiopian()" data-i18n="convertButton">
+                Convert Date →
+            </button>
+
+            <div class="result" id="ethiopianResult">
+                <small data-i18n="ethiopianResultLabel">ETHIOPIAN DATE</small>
+                <h3 id="ethiopianOutput"></h3>
+                <p id="ethiopianGregorian"></p>
+                <button class="copy-btn" onclick="copyResult('ethiopianOutput')" data-i18n="copy">
+                    Copy Result
+                </button>
+            </div>
+        </section>
+
+        <!-- Ethiopian to Gregorian -->
+
+        <section class="converter-card">
+            <div class="card-icon">🇪🇹</div>
+
+            <h2 data-i18n="ethiopianTitle">Ethiopian to Gregorian</h2>
+
+            <p class="card-description" data-i18n="ethiopianDescription">
+                Enter an Ethiopian date to find its Gregorian calendar equivalent.
+            </p>
+
+            <label for="ethYear" data-i18n="yearLabel">Ethiopian Year</label>
+            <input type="number" id="ethYear" placeholder="Example: 2019" min="1">
+
+            <label for="ethMonth" data-i18n="monthLabel">Ethiopian Month</label>
+            <select id="ethMonth">
+                <option value="1">Meskerem</option>
+                <option value="2">Tikimt</option>
+                <option value="3">Hidar</option>
+                <option value="4">Tahsas</option>
+                <option value="5">Tir</option>
+                <option value="6">Yekatit</option>
+                <option value="7">Megabit</option>
+                <option value="8">Miazia</option>
+                <option value="9">Ginbot</option>
+                <option value="10">Sene</option>
+                <option value="11">Hamle</option>
+                <option value="12">Nehasse</option>
+                <option value="13">Pagume</option>
+            </select>
+
+            <label for="ethDay" data-i18n="dayLabel">Ethiopian Day</label>
+            <input type="number" id="ethDay" min="1" max="30" placeholder="Example: 15">
+
+            <button class="convert-btn" onclick="convertToGregorian()" data-i18n="convertButton">
+                Convert Date →
+            </button>
+
+            <div class="result" id="gregorianResult">
+                <small data-i18n="gregorianResultLabel">GREGORIAN DATE</small>
+                <h3 id="gregorianOutput"></h3>
+                <p id="gregorianExtra"></p>
+                <button class="copy-btn" onclick="copyResult('gregorianOutput')" data-i18n="copy">
+                    Copy Result
+                </button>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<section class="info">
+    <h2 data-i18n="aboutTitle">About the Ethiopian Calendar</h2>
+
+    <p data-i18n="aboutText">
+        The Ethiopian calendar has 13 months. Twelve months contain 30 days each,
+        while the thirteenth month, Pagume, contains five or six days depending
+        on the year. It is approximately seven to eight years behind the Gregorian
+        calendar.
+    </p>
+</section>
+
+<footer>
+    <p>© <span id="year"></span> <span>ETHIO CALENDAR</span>.
+    <span data-i18n="footer">Preserving time, culture and tradition.</span></p>
+</footer>
+
+<script src="js/language.js"></script>
+
+<script>
+const monthNames = [
+    "Meskerem", "Tikimt", "Hidar", "Tahsas",
+    "Tir", "Yekatit", "Megabit", "Miazia",
+    "Ginbot", "Sene", "Hamle", "Nehasse", "Pagume"
+];
+
+const amharicMonths = [
+    "መስከረም", "ጥቅምት", "ኅዳር", "ታኅሣሥ",
+    "ጥር", "የካቲት", "መጋቢት", "ሚያዝያ",
+    "ግንቦት", "ሰኔ", "ሐምሌ", "ነሐሴ", "ጳጉሜ"
+];
+
+const ethiopianFormatter = new Intl.DateTimeFormat(
+    "en-u-ca-ethiopic-nu-latn",
+    {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+    }
+);
+
+const monthFormatter = new Intl.DateTimeFormat(
+    "en-u-ca-ethiopic",
+    {
+        month: "long",
+        timeZone: "UTC"
+    }
+);
+
+function getEthiopianDate(date) {
+    const parts = ethiopianFormatter.formatToParts(date);
+
+    const day = Number(parts.find(p => p.type === "day").value);
+    const year = Number(parts.find(p => p.type === "year").value);
+    const monthName = parts.find(p => p.type === "month").value;
+
+    const monthIndex = monthNames.findIndex(
+        name => name.toLowerCase() === monthName.toLowerCase()
+    );
+
+    return {
+        day,
+        month: monthIndex >= 0 ? monthIndex + 1 : null,
+        year
+    };
+}
+
+function getMonthLength(year, month) {
+    return month === 13
+        ? (year % 4 === 3 ? 6 : 5)
+        : 30;
+}
+
+function convertToEthiopian() {
+    const value = document.getElementById("gregorianDate").value;
+
+    if (!value) {
+        alert(currentLang() === "am"
+            ? "እባክዎ ቀን ይምረጡ።"
+            : "Please select a Gregorian date.");
+        return;
+    }
+
+    const [year, month, day] = value.split("-").map(Number);
+
+    const date = new Date(Date.UTC(year, month - 1, day, 12));
+    const eth = getEthiopianDate(date);
+
+    if (!eth.month) {
+        alert("Could not calculate this date. Please try again.");
+        return;
+    }
+
+    const language = currentLang();
+    const monthName = language === "am"
+        ? amharicMonths[eth.month - 1]
+        : monthNames[eth.month - 1];
+
+    document.getElementById("ethiopianOutput").textContent =
+        `${monthName} ${eth.day}, ${eth.year}`;
+
+    document.getElementById("ethiopianGregorian").textContent =
+        `${year}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+
+    document.getElementById("ethiopianResult").style.display = "block";
+}
+
+function convertToGregorian() {
+    const year = Number(document.getElementById("ethYear").value);
+    const month = Number(document.getElementById("ethMonth").value);
+    const day = Number(document.getElementById("ethDay").value);
+
+    const language = currentLang();
+
+    if (!Number.isInteger(year) || year < 1 ||
+        !Number.isInteger(day) || day < 1 ||
+        day > getMonthLength(year, month)) {
+
+        alert(language === "am"
+            ? "እባክዎ ትክክለኛ የኢትዮጵያ ቀን ያስገቡ።"
+            : "Please enter a valid Ethiopian date.");
+        return;
+    }
+
+    // Search the Gregorian dates around the expected Ethiopian year.
+    const start = Date.UTC(year + 7, 7, 20, 12);
+    const end = Date.UTC(year + 8, 9, 15, 12);
+
+    let foundDate = null;
+
+    for (let time = start; time <= end; time += 86400000) {
+        const date = new Date(time);
+        const eth = getEthiopianDate(date);
+
+        if (eth.year === year &&
+            eth.month === month &&
+            eth.day === day) {
+            foundDate = date;
+            break;
+        }
+    }
+
+    if (!foundDate) {
+        alert(language === "am"
+            ? "ይህን ቀን ማግኘት አልተቻለም።"
+            : "Date not found. Please check your input.");
+        return;
+    }
+
+    const formatted = new Intl.DateTimeFormat(
+        language === "am" ? "am-ET" : "en-GB",
+        {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC"
+        }
+    ).format(foundDate);
+
+    document.getElementById("gregorianOutput").textContent = formatted;
+
+    document.getElementById("gregorianExtra").textContent =
+        foundDate.toISOString().slice(0, 10);
+
+    document.getElementById("gregorianResult").style.display = "block";
+}
+
+function currentLang() {
+    return localStorage.getItem("ethioLanguage") || "en";
+}
+
+function copyResult(elementId) {
+    const text = document.getElementById(elementId).textContent;
+
+    navigator.clipboard.writeText(text)
+        .then(() => alert(currentLang() === "am"
+            ? "ቀኑ ተቀድቷል!"
+            : "Date copied successfully!"))
+        .catch(() => alert(text));
+}
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const today = new Date();
+document.getElementById("gregorianDate").value =
+    `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+</script>
+
+</body>
+</html>

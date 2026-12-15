@@ -1,0 +1,1148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ETHIO CALENDAR | Ethiopian Time</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #063d2d;
+    --deep: #031c16;
+    --gold: #d9b568;
+    --lightgold: #f0d89b;
+    --white: #f7f5ef;
+}
+
+body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .12;
+    z-index: -1;
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent 0,
+        transparent 35px,
+        #d9b568 36px,
+        transparent 37px
+    );
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    min-height: 85px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff15;
+    background: #031c16e8;
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 22px;
+    transform: rotate(45deg);
+}
+
+.logo-icon span {
+    transform: rotate(-45deg);
+}
+
+.logo-text h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--lightgold);
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.logo-text p {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #b9b7a8;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: #d0d0c5;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-button {
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 11px 22px;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: var(--gold);
+    color: var(--deep) !important;
+}
+
+.language-button {
+    border: 1px solid #d9b56870;
+    background: transparent;
+    color: var(--lightgold);
+    padding: 10px 15px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.language-button:hover {
+    background: #d9b56818;
+    border-color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid #d9b56870;
+    background: transparent;
+    border-radius: 4px;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    margin: 5px 0;
+    background: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 660px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -150px;
+    top: -100px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #0d6544 0%,
+        #063d2d 40%,
+        transparent 70%
+    );
+    opacity: .55;
+}
+
+.hero-content {
+    max-width: 620px;
+    z-index: 2;
+    animation: fadeUp 1.2s ease;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero-amharic {
+    color: var(--lightgold);
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+.hero-description {
+    color: #b5c2b9;
+    line-height: 1.9;
+    max-width: 480px;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button,
+.holiday-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 15px 23px;
+    transition: .3s;
+    border-radius: 2px;
+    font-size: 13px;
+}
+
+.primary-button {
+    background: linear-gradient(135deg, #f0d89b, #bd9146);
+    color: #09251b;
+    font-weight: 700;
+    border: none;
+}
+
+.primary-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #d9b56835;
+}
+
+.secondary-button {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.secondary-button:hover {
+    background: #d9b56815;
+    transform: translateY(-3px);
+}
+
+.holiday-button {
+    border: 1px solid #76a98c;
+    color: #b7e1c5;
+}
+
+.holiday-button:hover {
+    background: #76a98c18;
+    border-color: #b7e1c5;
+    transform: translateY(-3px);
+}
+
+/* DATE CARD */
+
+.date-card {
+    width: 350px;
+    min-width: 290px;
+    padding: 35px 28px;
+    background: linear-gradient(145deg, #0b4935, #04271d);
+    border: 1px solid #d9b56870;
+    box-shadow: 0 20px 80px #0008;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    animation: float 5s ease-in-out infinite;
+}
+
+.date-card::before {
+    content: "✧";
+    color: var(--gold);
+    font-size: 30px;
+    position: absolute;
+    top: 12px;
+    left: 20px;
+}
+
+.date-card::after {
+    content: "✧";
+    color: var(--gold);
+    font-size: 30px;
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+}
+
+.date-card-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.date-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 75px;
+    color: var(--lightgold);
+}
+
+.date-month {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.date-year {
+    color: #c0c7bd;
+    font-size: 15px;
+}
+
+.date-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+.gregorian {
+    color: #b9c7bd;
+    font-size: 13px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 95px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading p {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: linear-gradient(145deg, #0a3024, #062219);
+    border: 1px solid #d9b56825;
+    padding: 35px 27px;
+    transition: .4s;
+    border-radius: 4px;
+}
+
+.feature-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px #0004;
+}
+
+.feature-icon {
+    font-size: 32px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--lightgold);
+    margin-bottom: 13px;
+}
+
+.feature-card p {
+    color: #aebdb3;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+a.feature-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+a.feature-card:hover {
+    border-color: var(--gold);
+}
+
+/* MONTHS */
+
+.month-section {
+    background: #061f17;
+}
+
+.month-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.month {
+    border: 1px solid #d9b56835;
+    padding: 19px 10px;
+    text-align: center;
+    background: #0a3024;
+    transition: .3s;
+    border-radius: 4px;
+}
+
+.month:hover {
+    background: var(--gold);
+    color: #09251b;
+    transform: scale(1.04);
+}
+
+.month strong {
+    display: block;
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.month span {
+    font-size: 11px;
+    opacity: .75;
+}
+
+/* ABOUT */
+
+.about-text {
+    letter-spacing: 0;
+    max-width: 650px;
+    margin: 20px auto;
+    line-height: 2;
+    color: #aebdb3;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 50px 8%;
+    text-align: center;
+    background: #02140f;
+    border-top: 1px solid #d9b56830;
+}
+
+footer h2 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #89998e;
+    line-height: 2;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 22px 0;
+}
+
+.footer-links a {
+    color: #b9c7bd;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* TABLET */
+
+@media(max-width: 1000px) {
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .date-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+/* MOBILE NAVIGATION */
+
+@media(max-width: 700px) {
+    .navbar {
+        min-height: 76px;
+        height: auto;
+        padding: 14px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 0 4px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 13px 5px;
+        font-size: 14px;
+        border-top: 1px solid #ffffff12;
+    }
+
+    .nav-links .nav-button {
+        margin-top: 8px;
+        text-align: center;
+    }
+
+    .language-button {
+        margin-top: 10px;
+        align-self: flex-start;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 70px 6% 80px;
+        gap: 45px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 11vw, 58px);
+    }
+
+    .hero-amharic {
+        font-size: 20px;
+    }
+
+    .date-card {
+        min-width: 0;
+    }
+
+    .section {
+        padding: 72px 6%;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .month-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+}
+
+@media(max-width: 380px) {
+    .logo-text h2 {
+        font-size: 17px;
+    }
+
+    .logo-text p {
+        font-size: 8px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+    }
+
+    .month-grid {
+        gap: 8px;
+    }
+
+    .month {
+        padding: 16px 7px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--lightgold);
+    outline-offset: 4px;
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="index.html" class="logo" aria-label="ETHIO CALENDAR home">
+        <div class="logo-icon"><span>✧</span></div>
+
+        <div class="logo-text">
+            <h2>ETHIO</h2>
+            <p>CALENDAR</p>
+        </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mainNavigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="nav-links" id="mainNavigation">
+
+        <a href="index.html" data-i18n="home">Home</a>
+        <a href="#features" data-i18n="features">Features</a>
+        <a href="#months" data-i18n="months">13 Months</a>
+        <a href="holidays.html" data-i18n="holidays">Holidays</a>
+        <a href="about.html" data-i18n="about">About</a>
+
+        <a href="calendar.html" class="nav-button" data-i18n="calendar">
+            Open Calendar
+        </a>
+
+        <button id="languageButton"
+                class="language-button"
+                onclick="toggleLanguage()"
+                type="button">
+            አማርኛ
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow" data-i18n="eyebrow">
+            DISCOVER THE BEAUTY OF ETHIOPIAN TIME
+        </p>
+
+        <h1 data-i18n="heroTitle">
+            Discover the Ethiopian Calendar
+        </h1>
+
+        <div class="hero-amharic">
+            የኢትዮጵያ ቀን መቁጠሪያ
+        </div>
+
+        <p class="hero-description" data-i18n="heroDescription">
+            Experience the Ethiopian calendar in a new way.
+            Explore thirteen months, discover important dates,
+            celebrate traditions, and organize your life
+            through the beauty of Ethiopian time.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="calendar.html"
+               class="primary-button"
+               data-i18n="explore">
+                Explore Calendar →
+            </a>
+
+            <a href="converter.html"
+               class="secondary-button"
+               data-i18n="convert">
+                Convert a Date
+            </a>
+
+            <a href="holidays.html"
+               class="holiday-button"
+               data-i18n="exploreHolidays">
+                Explore Holidays ✨
+            </a>
+            
+        </div>
+
+    </div>
+
+    <!-- ETHIOPIAN DATE CARD -->
+
+    <div class="date-card">
+
+        <p class="date-card-label" data-i18n="today">
+            TODAY IN ETHIOPIA
+        </p>
+
+        <div class="date-day" id="ethDay">
+            --
+        </div>
+
+        <div class="date-month" id="ethMonth">
+            Loading...
+        </div>
+
+        <div class="date-year" id="ethYear">
+            Ethiopian Year
+        </div>
+
+        <div class="date-divider"></div>
+
+        <p class="gregorian" id="gregorianDate">
+            Gregorian date
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FEATURES SECTION -->
+
+<section class="section" id="features">
+
+    <div class="section-heading">
+
+        <p data-i18n="featureEyebrow">DISCOVER OUR FEATURES</p>
+
+        <h2 data-i18n="featureHeading">More Than Just a Calendar</h2>
+
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3 data-i18n="thirteenMonths">13 Months</h3>
+            <p data-i18n="thirteenDescription">
+                Explore the unique Ethiopian calendar
+                with twelve 30-day months and Pagume.
+            </p>
+        </div>
+
+        <!-- CLICKABLE HOLIDAYS CARD -->
+
+        <a href="holidays.html" class="feature-card">
+
+            <div class="feature-icon">✨</div>
+
+            <h3 data-i18n="importantDates">Important Dates</h3>
+
+            <p data-i18n="importantDescription">
+                Discover Ethiopian celebrations,
+                national holidays and cultural events.
+                Explore all Ethiopian holidays.
+            </p>
+
+        </a>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3 data-i18n="dateConverter">Date Converter</h3>
+            <p data-i18n="converterDescription">
+                Convert dates between the Ethiopian
+                and Gregorian calendar systems.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3 data-i18n="personalEvents">Personal Events</h3>
+            <p data-i18n="eventsDescription">
+                Organize your schedule and save your
+                important personal events.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3 data-i18n="twoLanguages">Two Languages</h3>
+            <p data-i18n="languagesDescription">
+                Experience the calendar in both
+                Amharic and English.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⏳</div>
+            <h3 data-i18n="heritage">Ethiopian Heritage</h3>
+            <p data-i18n="heritageDescription">
+                Discover the cultural history and
+                traditions behind Ethiopian time.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 13 MONTHS SECTION -->
+
+<section class="section month-section" id="months">
+
+    <div class="section-heading">
+
+        <p data-i18n="monthEyebrow">THE UNIQUE ETHIOPIAN SYSTEM</p>
+
+        <h2 data-i18n="monthHeading">Thirteen Months of Beauty</h2>
+
+    </div>
+
+    <div class="month-grid">
+
+        <div class="month">
+            <strong>መስከረም</strong>
+            <span>MESKEREM</span>
+        </div>
+
+        <div class="month">
+            <strong>ጥቅምት</strong>
+            <span>TIKIMT</span>
+        </div>
+
+        <div class="month">
+            <strong>ኅዳር</strong>
+            <span>HIDAR</span>
+        </div>
+
+        <div class="month">
+            <strong>ታኅሣሥ</strong>
+            <span>TAHSAS</span>
+        </div>
+
+        <div class="month">
+            <strong>ጥር</strong>
+            <span>TIR</span>
+        </div>
+
+        <div class="month">
+            <strong>የካቲት</strong>
+            <span>YEKATIT</span>
+        </div>
+
+        <div class="month">
+            <strong>መጋቢት</strong>
+            <span>MEGABIT</span>
+        </div>
+
+        <div class="month">
+            <strong>ሚያዝያ</strong>
+            <span>MIAZIA</span>
+        </div>
+
+        <div class="month">
+            <strong>ግንቦት</strong>
+            <span>GINBOT</span>
+        </div>
+
+        <div class="month">
+            <strong>ሰኔ</strong>
+            <span>SENE</span>
+        </div>
+
+        <div class="month">
+            <strong>ሐምሌ</strong>
+            <span>HAMLE</span>
+        </div>
+
+        <div class="month">
+            <strong>ነሐሴ</strong>
+            <span>NEHASE</span>
+        </div>
+
+        <div class="month">
+            <strong>ጳጉሜ</strong>
+            <span>PAGUME</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="section" id="about">
+
+    <div class="section-heading">
+
+        <p data-i18n="purpose">OUR PURPOSE</p>
+
+        <h2 data-i18n="aboutHeading">Preserving Time and Tradition</h2>
+
+        <p class="about-text" data-i18n="aboutDescription">
+            ETHIO CALENDAR brings the Ethiopian calendar
+            closer to everyone through modern technology,
+            beautiful design and cultural appreciation.
+            A digital home for Ethiopian dates and traditions.
+        </p>
+
+        <a href="calendar.html" class="primary-button" data-i18n="aboutButton">
+            Explore ETHIO CALENDAR →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>ETHIO CALENDAR</h2>
+
+    <p>
+        የኢትዮጵያ ቀን መቁጠሪያ
+    </p>
+
+    <p data-i18n="footerDescription">
+        Celebrating Ethiopian Time, Culture and Heritage.
+    </p>
+
+    <div class="footer-links">
+
+        <a href="index.html" data-i18n="home">Home</a>
+        <a href="calendar.html" data-i18n="calendar">Calendar</a>
+        <a href="converter.html" data-i18n="convert">Converter</a>
+        <a href="holidays.html" data-i18n="holidays">Holidays</a>
+
+    </div>
+
+    <p id="copyright">
+        © 2026 ETHIO CALENDAR. All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// DISPLAY TODAY'S ETHIOPIAN DATE
+
+function updateEthiopianDate() {
+
+    const today = new Date();
+
+    const formatter = new Intl.DateTimeFormat(
+        'en-u-ca-ethiopic-nu-latn',
+        {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        }
+    );
+
+    const parts = formatter.formatToParts(today);
+
+    const getPart = (type) =>
+        parts.find(p => p.type === type)?.value;
+
+    const day = getPart('day');
+    const month = getPart('month');
+    const year = getPart('year');
+
+    document.getElementById('ethDay').textContent = day;
+    document.getElementById('ethMonth').textContent = month;
+
+    document.getElementById('ethYear').textContent =
+        'Ethiopian Year ' + year;
+
+    document.getElementById('gregorianDate').textContent =
+        'Gregorian: ' + today.toLocaleDateString('en-US', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+}
+
+updateEthiopianDate();
+
+
+// MOBILE NAVIGATION MENU
+
+const menuToggle = document.getElementById('menuToggle');
+const mainNavigation = document.getElementById('mainNavigation');
+
+if (menuToggle && mainNavigation) {
+
+    menuToggle.addEventListener('click', () => {
+
+        const isOpen = mainNavigation.classList.toggle('open');
+
+        menuToggle.setAttribute(
+            'aria-expanded',
+            String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+            'aria-label',
+            isOpen ? 'Close navigation menu' : 'Open navigation menu'
+        );
+    });
+
+    mainNavigation.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', () => {
+
+            mainNavigation.classList.remove('open');
+
+            menuToggle.setAttribute('aria-expanded', 'false');
+
+            menuToggle.setAttribute(
+                'aria-label',
+                'Open navigation menu'
+            );
+        });
+    });
+}
+
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById('copyright').textContent =
+    '© ' + new Date().getFullYear() +
+    ' ETHIO CALENDAR. All Rights Reserved.';
+
+</script>
+
+<!-- LANGUAGE FILE -->
+
+<script src="js/language.js"></script>
+
+</body>
+</html>
