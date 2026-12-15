@@ -5,6 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!-- PWA SETTINGS -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#064e3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ETHIO CALENDAR">
+
 <title>ETHIO CALENDAR | Ethiopian Time</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -706,7 +713,6 @@ a:focus-visible {
 
 <body>
 
-
 <!-- NAVIGATION -->
 
 <header class="navbar">
@@ -752,7 +758,6 @@ a:focus-visible {
 
 </header>
 
-
 <!-- HERO SECTION -->
 
 <section class="hero">
@@ -797,7 +802,7 @@ a:focus-visible {
                data-i18n="exploreHolidays">
                 Explore Holidays ✨
             </a>
-            
+
         </div>
 
     </div>
@@ -854,8 +859,6 @@ a:focus-visible {
                 with twelve 30-day months and Pagume.
             </p>
         </div>
-
-        <!-- CLICKABLE HOLIDAYS CARD -->
 
         <a href="holidays.html" class="feature-card">
 
@@ -925,70 +928,19 @@ a:focus-visible {
 
     <div class="month-grid">
 
-        <div class="month">
-            <strong>መስከረም</strong>
-            <span>MESKEREM</span>
-        </div>
-
-        <div class="month">
-            <strong>ጥቅምት</strong>
-            <span>TIKIMT</span>
-        </div>
-
-        <div class="month">
-            <strong>ኅዳር</strong>
-            <span>HIDAR</span>
-        </div>
-
-        <div class="month">
-            <strong>ታኅሣሥ</strong>
-            <span>TAHSAS</span>
-        </div>
-
-        <div class="month">
-            <strong>ጥር</strong>
-            <span>TIR</span>
-        </div>
-
-        <div class="month">
-            <strong>የካቲት</strong>
-            <span>YEKATIT</span>
-        </div>
-
-        <div class="month">
-            <strong>መጋቢት</strong>
-            <span>MEGABIT</span>
-        </div>
-
-        <div class="month">
-            <strong>ሚያዝያ</strong>
-            <span>MIAZIA</span>
-        </div>
-
-        <div class="month">
-            <strong>ግንቦት</strong>
-            <span>GINBOT</span>
-        </div>
-
-        <div class="month">
-            <strong>ሰኔ</strong>
-            <span>SENE</span>
-        </div>
-
-        <div class="month">
-            <strong>ሐምሌ</strong>
-            <span>HAMLE</span>
-        </div>
-
-        <div class="month">
-            <strong>ነሐሴ</strong>
-            <span>NEHASE</span>
-        </div>
-
-        <div class="month">
-            <strong>ጳጉሜ</strong>
-            <span>PAGUME</span>
-        </div>
+        <div class="month"><strong>መስከረም</strong><span>MESKEREM</span></div>
+        <div class="month"><strong>ጥቅምት</strong><span>TIKIMT</span></div>
+        <div class="month"><strong>ኅዳር</strong><span>HIDAR</span></div>
+        <div class="month"><strong>ታኅሣሥ</strong><span>TAHSAS</span></div>
+        <div class="month"><strong>ጥር</strong><span>TIR</span></div>
+        <div class="month"><strong>የካቲት</strong><span>YEKATIT</span></div>
+        <div class="month"><strong>መጋቢት</strong><span>MEGABIT</span></div>
+        <div class="month"><strong>ሚያዝያ</strong><span>MIAZIA</span></div>
+        <div class="month"><strong>ግንቦት</strong><span>GINBOT</span></div>
+        <div class="month"><strong>ሰኔ</strong><span>SENE</span></div>
+        <div class="month"><strong>ሐምሌ</strong><span>HAMLE</span></div>
+        <div class="month"><strong>ነሐሴ</strong><span>NEHASE</span></div>
+        <div class="month"><strong>ጳጉሜ</strong><span>PAGUME</span></div>
 
     </div>
 
@@ -1025,9 +977,7 @@ a:focus-visible {
 
     <h2>ETHIO CALENDAR</h2>
 
-    <p>
-        የኢትዮጵያ ቀን መቁጠሪያ
-    </p>
+    <p>የኢትዮጵያ ቀን መቁጠሪያ</p>
 
     <p data-i18n="footerDescription">
         Celebrating Ethiopian Time, Culture and Heritage.
@@ -1048,7 +998,7 @@ a:focus-visible {
 
 </footer>
 
-<!-- JAVASCRIPT -->
+<!-- WEBSITE JAVASCRIPT -->
 
 <script>
 
@@ -1143,6 +1093,38 @@ document.getElementById('copyright').textContent =
 <!-- LANGUAGE FILE -->
 
 <script src="js/language.js"></script>
+
+<!-- PWA SERVICE WORKER REGISTRATION -->
+
+<script>
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./service-worker.js")
+
+            .then(registration => {
+
+                console.log(
+                    "ETHIO CALENDAR is ready!",
+                    registration.scope
+                );
+
+            })
+
+            .catch(error => {
+
+                console.error(
+                    "Service Worker registration failed:",
+                    error
+                );
+
+            });
+
+    });
+
+}
+</script>
 
 </body>
 </html>
