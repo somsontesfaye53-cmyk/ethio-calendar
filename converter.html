@@ -6,6 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Date Converter | ETHIO CALENDAR</title>
 
+<!-- PWA SETTINGS -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#064e3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ETHIO CALENDAR">
+
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -333,8 +340,6 @@ footer span {
 
     <div class="converter-grid">
 
-        <!-- Gregorian to Ethiopian -->
-
         <section class="converter-card">
             <div class="card-icon">🌍</div>
 
@@ -363,8 +368,6 @@ footer span {
                 </button>
             </div>
         </section>
-
-        <!-- Ethiopian to Gregorian -->
 
         <section class="converter-card">
             <div class="card-icon">🇪🇹</div>
@@ -456,14 +459,6 @@ const ethiopianFormatter = new Intl.DateTimeFormat(
     }
 );
 
-const monthFormatter = new Intl.DateTimeFormat(
-    "en-u-ca-ethiopic",
-    {
-        month: "long",
-        timeZone: "UTC"
-    }
-);
-
 function getEthiopianDate(date) {
     const parts = ethiopianFormatter.formatToParts(date);
 
@@ -539,7 +534,6 @@ function convertToGregorian() {
         return;
     }
 
-    // Search the Gregorian dates around the expected Ethiopian year.
     const start = Date.UTC(year + 7, 7, 20, 12);
     const end = Date.UTC(year + 8, 9, 15, 12);
 
@@ -605,6 +599,27 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const today = new Date();
 document.getElementById("gregorianDate").value =
     `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+</script>
+
+<!-- PWA SERVICE WORKER REGISTRATION -->
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(registration => {
+                console.log(
+                    "ETHIO CALENDAR PWA ready!",
+                    registration.scope
+                );
+            })
+            .catch(error => {
+                console.error(
+                    "PWA registration failed:",
+                    error
+                );
+            });
+    });
+}
 </script>
 
 </body>
