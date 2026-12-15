@@ -6,6 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ETHIO CALENDAR | Ethiopian Calendar</title>
 
+<!-- PWA SETTINGS -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#064e3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ETHIO CALENDAR">
+
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -677,20 +684,11 @@ let currentYear = currentToday.year;
 let currentMonth = currentToday.month;
 let selectedISO = todayISO;
 
-/* FIXED: GET ALL DAYS OF AN ETHIOPIAN MONTH */
+/* GET ALL DAYS OF AN ETHIOPIAN MONTH */
 
 function getMonthDates(year, month) {
 
     const dates = [];
-
-    /*
-       Ethiopian year begins around September.
-       Start on September 1 of the corresponding
-       Gregorian year, not January 1.
-
-       Search 380 days so the complete Ethiopian
-       year, including Pagume, is covered.
-    */
 
     const start = new Date(
         Date.UTC(year + 7, 8, 1, 12)
@@ -871,13 +869,11 @@ function changeMonth(direction) {
     let newMonth = currentMonth + direction;
     let newYear = currentYear;
 
-    // After Pagume, move to Meskerem of next year.
     if (newMonth > 13) {
         newMonth = 1;
         newYear++;
     }
 
-    // Before Meskerem, move to Pagume of previous year.
     if (newMonth < 1) {
         newMonth = 13;
         newYear--;
@@ -1080,6 +1076,27 @@ function displayToday() {
 displayToday();
 renderCalendar();
 
+</script>
+
+<!-- PWA SERVICE WORKER REGISTRATION -->
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(registration => {
+                console.log(
+                    "ETHIO CALENDAR PWA ready!",
+                    registration.scope
+                );
+            })
+            .catch(error => {
+                console.error(
+                    "PWA registration failed:",
+                    error
+                );
+            });
+    });
+}
 </script>
 
 </body>
