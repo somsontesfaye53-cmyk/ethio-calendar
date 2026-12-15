@@ -7,6 +7,13 @@
 
 <title>ETHIO CALENDAR | Ethiopian Holidays</title>
 
+<!-- PWA SETTINGS -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#064e3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ETHIO CALENDAR">
+
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -36,8 +43,6 @@ body {
         linear-gradient(135deg, var(--deep), var(--green));
     min-height: 100vh;
 }
-
-/* NAVIGATION */
 
 nav {
     display: flex;
@@ -93,8 +98,6 @@ nav a.active {
     color: var(--deep);
 }
 
-/* HERO */
-
 .hero {
     text-align: center;
     padding: 100px 20px 65px;
@@ -135,8 +138,6 @@ nav a.active {
     margin-top: 30px;
     letter-spacing: 15px;
 }
-
-/* INTRODUCTION */
 
 .container {
     width: min(1200px, 90%);
@@ -181,8 +182,6 @@ nav a.active {
     line-height: 1.6;
 }
 
-/* SECTION */
-
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -201,8 +200,6 @@ nav a.active {
     color: var(--muted);
     font-size: 13px;
 }
-
-/* SEARCH */
 
 .search-area {
     display: flex;
@@ -231,8 +228,6 @@ nav a.active {
     color: #a8b8ad;
 }
 
-/* FILTERS */
-
 .filters {
     display: flex;
     flex-wrap: wrap;
@@ -258,8 +253,6 @@ nav a.active {
     color: var(--deep);
     border-color: var(--gold);
 }
-
-/* HOLIDAY CARDS */
 
 .holiday-grid {
     display: grid;
@@ -356,8 +349,6 @@ nav a.active {
     color: #e1c98f;
 }
 
-/* EMPTY SEARCH */
-
 .no-results {
     display: none;
     text-align: center;
@@ -370,8 +361,6 @@ nav a.active {
     font-size: 45px;
     margin-bottom: 15px;
 }
-
-/* NOTE */
 
 .note {
     border-left: 3px solid var(--gold);
@@ -387,8 +376,6 @@ nav a.active {
 .note strong {
     color: var(--gold);
 }
-
-/* FOOTER */
 
 footer {
     border-top: 1px solid #d8b56d35;
@@ -425,8 +412,6 @@ footer p {
 .footer-links a:hover {
     text-decoration: underline;
 }
-
-/* RESPONSIVE */
 
 @media(max-width:750px) {
     nav {
@@ -480,8 +465,6 @@ footer p {
 
 <body>
 
-<!-- NAVIGATION -->
-
 <nav>
     <div class="logo">ETHIO CALENDAR</div>
 
@@ -496,8 +479,6 @@ footer p {
         </button>
     </div>
 </nav>
-
-<!-- HERO -->
 
 <section class="hero">
     <small data-en="Discover Ethiopian Heritage" data-am="የኢትዮጵያን ባህል ይወቁ">
@@ -519,8 +500,6 @@ footer p {
 </section>
 
 <main class="container">
-
-    <!-- INTRODUCTION -->
 
     <section class="intro">
 
@@ -553,8 +532,6 @@ footer p {
 
     </section>
 
-    <!-- HOLIDAYS -->
-
     <section id="celebrations">
 
         <div class="section-heading">
@@ -565,8 +542,6 @@ footer p {
             <span class="result-count" id="resultCount">12 celebrations</span>
         </div>
 
-        <!-- SEARCH -->
-
         <div class="search-area">
             <input
                 type="text"
@@ -576,8 +551,6 @@ footer p {
                 data-placeholder-am="በዓላትን ይፈልጉ..."
                 oninput="filterHolidays()">
         </div>
-
-        <!-- FILTER BUTTONS -->
 
         <div class="filters">
 
@@ -603,375 +576,241 @@ footer p {
 
         </div>
 
-        <!-- HOLIDAY CARDS -->
-
         <div class="holiday-grid" id="holidayGrid">
-
-            <!-- ENKUTATASH -->
 
             <article class="holiday-card" data-category="national cultural"
                 data-search="enkutatash new year እንቁጣጣሽ september meskerem">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900"
-                    alt="Beautiful Ethiopian landscape">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="Beautiful Ethiopian landscape">
                     <span class="category-label" data-en="National" data-am="ብሔራዊ">National</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Enkutatash</h2>
                     <div class="amharic-name">እንቁጣጣሽ</div>
                     <span class="date">Meskerem 1 | መስከረም 1</span>
-
                     <p data-en="Ethiopian New Year marks the beginning of a new year. Families celebrate with flowers, songs, greetings and traditional food."
                        data-am="የኢትዮጵያ አዲስ ዓመት ሲሆን በአበባ፣ በዘፈን፣ በሰላምታና በባህላዊ ምግቦች ይከበራል።">
                         Ethiopian New Year marks the beginning of a new year. Families celebrate with flowers, songs, greetings and traditional food.
                     </p>
-
-                    <div class="extra" data-en="New beginning • September" data-am="አዲስ ጅማሬ • መስከረም">
-                        New beginning • September
-                    </div>
+                    <div class="extra" data-en="New beginning • September" data-am="አዲስ ጅማሬ • መስከረም">New beginning • September</div>
                 </div>
             </article>
 
-            <!-- MESKEL -->
-
             <article class="holiday-card" data-category="orthodox cultural"
                 data-search="meskel finding true cross መስቀል dem era">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900"
-                    alt="Night sky">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900" alt="Night sky">
                     <span class="category-label" data-en="Orthodox Christian" data-am="ኦርቶዶክስ">Orthodox Christian</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Meskel</h2>
                     <div class="amharic-name">መስቀል</div>
                     <span class="date">Meskerem 17 | መስከረም 17</span>
-
                     <p data-en="Meskel commemorates the finding of the True Cross. The celebration is famous for the Demera bonfire, songs and colorful gatherings."
                        data-am="መስቀል የእውነተኛውን መስቀል መገኘት የሚያስታውስ በዓል ነው። በደመራ፣ በዝማሬና በተለያዩ ስነ-ሥርዓቶች ይከበራል።">
                         Meskel commemorates the finding of the True Cross. The celebration is famous for the Demera bonfire, songs and colorful gatherings.
                     </p>
-
-                    <div class="extra" data-en="Demera celebration • September" data-am="ደመራ • መስከረም">
-                        Demera celebration • September
-                    </div>
+                    <div class="extra" data-en="Demera celebration • September" data-am="ደመራ • መስከረም">Demera celebration • September</div>
                 </div>
             </article>
 
-            <!-- GENNA -->
-
             <article class="holiday-card" data-category="orthodox"
                 data-search="genna christmas ገና tahsas">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=900"
-                    alt="Christmas decorations">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=900" alt="Christmas decorations">
                     <span class="category-label" data-en="Orthodox Christian" data-am="ኦርቶዶክስ">Orthodox Christian</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Genna</h2>
                     <div class="amharic-name">ገና</div>
                     <span class="date">Tahsas 29 | ታኅሣሥ 29</span>
-
                     <p data-en="Ethiopian Orthodox Christmas celebrates the birth of Jesus Christ. It is marked by church services, family gatherings and traditional meals."
                        data-am="የኢትዮጵያ ኦርቶዶክስ የገና በዓል የኢየሱስ ክርስቶስን ልደት ያከብራል።">
                         Ethiopian Orthodox Christmas celebrates the birth of Jesus Christ. It is marked by church services, family gatherings and traditional meals.
                     </p>
-
-                    <div class="extra" data-en="Christmas celebration • December" data-am="የልደት በዓል • ታኅሣሥ">
-                        Christmas celebration • December
-                    </div>
+                    <div class="extra" data-en="Christmas celebration • December" data-am="የልደት በዓል • ታኅሣሥ">Christmas celebration • December</div>
                 </div>
             </article>
 
-            <!-- TIMKAT -->
-
             <article class="holiday-card" data-category="orthodox cultural"
                 data-search="timkat epiphany baptism ጥምቀት tir">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900"
-                    alt="Water and celebration">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900" alt="Water and celebration">
                     <span class="category-label" data-en="Orthodox Christian" data-am="ኦርቶዶክስ">Orthodox Christian</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Timkat</h2>
                     <div class="amharic-name">ጥምቀት</div>
                     <span class="date">Tir 11 | ጥር 11</span>
-
                     <p data-en="Timkat celebrates the baptism of Jesus Christ in the Jordan River. It is known for colorful processions, prayers and the blessing of water."
                        data-am="ጥምቀት የኢየሱስ ክርስቶስን በዮርዳኖስ ወንዝ መጠመቅ የሚያስታውስ በዓል ነው።">
                         Timkat celebrates the baptism of Jesus Christ in the Jordan River. It is known for colorful processions, prayers and the blessing of water.
                     </p>
-
-                    <div class="extra" data-en="Epiphany • January" data-am="ጥምቀት • ጥር">
-                        Epiphany • January
-                    </div>
+                    <div class="extra" data-en="Epiphany • January" data-am="ጥምቀት • ጥር">Epiphany • January</div>
                 </div>
             </article>
 
-            <!-- FASIKA -->
-
             <article class="holiday-card" data-category="orthodox"
                 data-search="fasika easter ፋሲካ resurrection">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900"
-                    alt="Family gathering">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900" alt="Family gathering">
                     <span class="category-label" data-en="Orthodox Christian" data-am="ኦርቶዶክስ">Orthodox Christian</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Fasika</h2>
                     <div class="amharic-name">ፋሲካ</div>
                     <span class="date" data-en="Variable date" data-am="ቀኑ ይለያያል">Variable date</span>
-
                     <p data-en="Fasika is Ethiopian Orthodox Easter, celebrating the resurrection of Jesus Christ. It follows the Great Lent fasting period."
                        data-am="ፋሲካ የኢየሱስ ክርስቶስን ትንሳኤ የሚያከብር ታላቅ የኦርቶዶክስ በዓል ነው።">
                         Fasika is Ethiopian Orthodox Easter, celebrating the resurrection of Jesus Christ. It follows the Great Lent fasting period.
                     </p>
-
-                    <div class="extra" data-en="Easter celebration • Variable date" data-am="የትንሳኤ በዓል • ቀኑ ይለያያል">
-                        Easter celebration • Variable date
-                    </div>
+                    <div class="extra" data-en="Easter celebration • Variable date" data-am="የትንሳኤ በዓል • ቀኑ ይለያያል">Easter celebration • Variable date</div>
                 </div>
             </article>
 
-            <!-- SIKLET -->
-
             <article class="holiday-card" data-category="orthodox"
                 data-search="siklet good friday ስቅለት">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900"
-                    alt="Sunrise landscape">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900" alt="Sunrise landscape">
                     <span class="category-label" data-en="Orthodox Christian" data-am="ኦርቶዶክስ">Orthodox Christian</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Siklet</h2>
                     <div class="amharic-name">ስቅለት</div>
                     <span class="date" data-en="Variable date" data-am="ቀኑ ይለያያል">Variable date</span>
-
                     <p data-en="Good Friday remembers the crucifixion of Jesus Christ. It is observed through prayer, fasting and religious services."
                        data-am="ስቅለት የኢየሱስ ክርስቶስን መሰቀል የሚያስታውስ ቀን ሲሆን በጸሎትና በጾም ይታሰባል።">
                         Good Friday remembers the crucifixion of Jesus Christ. It is observed through prayer, fasting and religious services.
                     </p>
-
-                    <div class="extra" data-en="Holy Week • Variable date" data-am="የሕማማት ሳምንት • ቀኑ ይለያያል">
-                        Holy Week • Variable date
-                    </div>
+                    <div class="extra" data-en="Holy Week • Variable date" data-am="የሕማማት ሳምንት • ቀኑ ይለያያል">Holy Week • Variable date</div>
                 </div>
             </article>
 
-            <!-- ADWA -->
-
             <article class="holiday-card" data-category="national"
                 data-search="adwa victory day ዓድዋ ድል yekatit">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=900"
-                    alt="Historical monument">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=900" alt="Historical monument">
                     <span class="category-label" data-en="National" data-am="ብሔራዊ">National</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Adwa Victory Day</h2>
                     <div class="amharic-name">የዓድዋ ድል በዓል</div>
                     <span class="date">Yekatit 23 | የካቲት 23</span>
-
                     <p data-en="This national celebration remembers Ethiopia's victory at the Battle of Adwa and honors the courage and unity of Ethiopians."
                        data-am="የዓድዋ ድል በዓል የኢትዮጵያን የዓድዋ ድል የሚያስታውስና የሕዝቡን ጀግንነት የሚዘክር በዓል ነው።">
                         This national celebration remembers Ethiopia's victory at the Battle of Adwa and honors the courage and unity of Ethiopians.
                     </p>
-
-                    <div class="extra" data-en="National history • March 2" data-am="ብሔራዊ ታሪክ • መጋቢት 2">
-                        National history • March 2
-                    </div>
+                    <div class="extra" data-en="National history • March 2" data-am="ብሔራዊ ታሪክ • መጋቢት 2">National history • March 2</div>
                 </div>
             </article>
 
-            <!-- PATRIOTS DAY -->
-
             <article class="holiday-card" data-category="national"
                 data-search="patriots victory day አርበኞች ድል miazia">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900"
-                    alt="Ethiopian landscape">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900" alt="Ethiopian landscape">
                     <span class="category-label" data-en="National" data-am="ብሔራዊ">National</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Patriots' Victory Day</h2>
                     <div class="amharic-name">የአርበኞች ድል በዓል</div>
                     <span class="date">Miazia 27 | ሚያዝያ 27</span>
-
                     <p data-en="This day honors the Ethiopian patriots who struggled for their country's freedom and remembers the end of the Italian occupation."
                        data-am="ይህ ቀን ለሀገራቸው ነፃነት የታገሉትን የኢትዮጵያ አርበኞች ያስታውሳል።">
                         This day honors the Ethiopian patriots who struggled for their country's freedom and remembers the end of the Italian occupation.
                     </p>
-
-                    <div class="extra" data-en="National remembrance • May 5" data-am="ብሔራዊ መታሰቢያ • ግንቦት 5">
-                        National remembrance • May 5
-                    </div>
+                    <div class="extra" data-en="National remembrance • May 5" data-am="ብሔራዊ መታሰቢያ • ግንቦት 5">National remembrance • May 5</div>
                 </div>
             </article>
 
-            <!-- LABOUR DAY -->
-
             <article class="holiday-card" data-category="national"
                 data-search="labour workers day የሰራተኞች ቀን ginbot">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900"
-                    alt="People working together">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900" alt="People working together">
                     <span class="category-label" data-en="National" data-am="ብሔራዊ">National</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>International Workers' Day</h2>
                     <div class="amharic-name">የዓለም የሠራተኞች ቀን</div>
                     <span class="date">Miazia 23 | ሚያዝያ 23</span>
-
                     <p data-en="A day recognizing workers and their contributions to society, economic development and communities."
                        data-am="የሠራተኞችን አስተዋጽኦና ለማህበረሰብ እና ለሀገር እድገት የሚያደርጉትን አስተዋጽኦ የሚያከብር ቀን ነው።">
                         A day recognizing workers and their contributions to society, economic development and communities.
                     </p>
-
-                    <div class="extra" data-en="Workers' recognition • May 1" data-am="የሠራተኞች ክብር • ግንቦት 1">
-                        Workers' recognition • May 1
-                    </div>
+                    <div class="extra" data-en="Workers' recognition • May 1" data-am="የሠራተኞች ክብር • ግንቦት 1">Workers' recognition • May 1</div>
                 </div>
             </article>
 
-            <!-- BUHE -->
-
             <article class="holiday-card" data-category="cultural orthodox"
                 data-search="buhe ቡሄ nehase">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900"
-                    alt="Green nature">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900" alt="Green nature">
                     <span class="category-label" data-en="Cultural" data-am="ባህላዊ">Cultural</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Buhe</h2>
                     <div class="amharic-name">ቡሄ</div>
                     <span class="date">Nehase 13 | ነሐሴ 13</span>
-
                     <p data-en="Buhe is a traditional celebration known for neighborhood songs, children gathering and cultural customs in many Ethiopian communities."
                        data-am="ቡሄ በባህላዊ ዘፈኖች፣ በልጆች ስብስብና በማህበረሰብ ባህሎች የሚከበር ባህላዊ በዓል ነው።">
                         Buhe is a traditional celebration known for neighborhood songs, children gathering and cultural customs in many Ethiopian communities.
                     </p>
-
-                    <div class="extra" data-en="Traditional celebration • August" data-am="ባህላዊ በዓል • ነሐሴ">
-                        Traditional celebration • August
-                    </div>
+                    <div class="extra" data-en="Traditional celebration • August" data-am="ባህላዊ በዓል • ነሐሴ">Traditional celebration • August</div>
                 </div>
             </article>
 
-            <!-- EID -->
-
             <article class="holiday-card" data-category="muslim"
                 data-search="eid al fitr ramadan ዒድ አል ፈጥር">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1519817650390-64a93db51149?w=900"
-                    alt="Beautiful mosque architecture">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1519817650390-64a93db51149?w=900" alt="Beautiful mosque architecture">
                     <span class="category-label" data-en="Muslim" data-am="እስላማዊ">Muslim</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Eid al-Fitr</h2>
                     <div class="amharic-name">ዒድ አል ፈጥር</div>
                     <span class="date" data-en="Islamic calendar – varies" data-am="በእስላማዊ ቀን መቁጠሪያ ይለያያል">Islamic calendar – varies</span>
-
                     <p data-en="Eid al-Fitr marks the end of Ramadan. It is celebrated with prayers, family gatherings, charity and festive meals."
                        data-am="ዒድ አል ፈጥር የረመዳንን ወር መጨረሻ የሚያመለክት ሲሆን በሶላት፣ በቤተሰብ ስብሰባና በምግብ ይከበራል።">
                         Eid al-Fitr marks the end of Ramadan. It is celebrated with prayers, family gatherings, charity and festive meals.
                     </p>
-
-                    <div class="extra" data-en="End of Ramadan • Variable date" data-am="የረመዳን መጨረሻ • ቀኑ ይለያያል">
-                        End of Ramadan • Variable date
-                    </div>
+                    <div class="extra" data-en="End of Ramadan • Variable date" data-am="የረመዳን መጨረሻ • ቀኑ ይለያያል">End of Ramadan • Variable date</div>
                 </div>
             </article>
 
-            <!-- EID AL ADHA -->
-
             <article class="holiday-card" data-category="muslim"
                 data-search="eid al adha arefa ዒድ አል አድሐ">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1564769625905-50e93615e769?w=900"
-                    alt="Mosque">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1564769625905-50e93615e769?w=900" alt="Mosque">
                     <span class="category-label" data-en="Muslim" data-am="እስላማዊ">Muslim</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Eid al-Adha</h2>
                     <div class="amharic-name">ዒድ አል አድሐ</div>
                     <span class="date" data-en="Islamic calendar – varies" data-am="በእስላማዊ ቀን መቁጠሪያ ይለያያል">Islamic calendar – varies</span>
-
                     <p data-en="Eid al-Adha is an important Islamic celebration associated with faith, generosity, prayer and sharing with others."
                        data-am="ዒድ አል አድሐ ከእምነት፣ ከልግስና፣ ከሶላትና ከመካፈል ጋር የተያያዘ አስፈላጊ የእስልምና በዓል ነው።">
                         Eid al-Adha is an important Islamic celebration associated with faith, generosity, prayer and sharing with others.
                     </p>
-
-                    <div class="extra" data-en="Festival of Sacrifice • Variable date" data-am="የመስዋዕት በዓል • ቀኑ ይለያያል">
-                        Festival of Sacrifice • Variable date
-                    </div>
+                    <div class="extra" data-en="Festival of Sacrifice • Variable date" data-am="የመስዋዕት በዓል • ቀኑ ይለያያል">Festival of Sacrifice • Variable date</div>
                 </div>
             </article>
 
-            <!-- MAWLID -->
-
             <article class="holiday-card" data-category="muslim"
                 data-search="mawlid prophet muhammad መውሊድ">
-
                 <div class="image-wrapper">
-                    <img class="holiday-image"
-                    src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=900"
-                    alt="Islamic architecture">
+                    <img class="holiday-image" src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=900" alt="Islamic architecture">
                     <span class="category-label" data-en="Muslim" data-am="እስላማዊ">Muslim</span>
                 </div>
-
                 <div class="holiday-content">
                     <h2>Mawlid</h2>
                     <div class="amharic-name">መውሊድ</div>
                     <span class="date" data-en="Islamic calendar – varies" data-am="በእስላማዊ ቀን መቁጠሪያ ይለያያል">Islamic calendar – varies</span>
-
                     <p data-en="Mawlid commemorates the birth of Prophet Muhammad. Observances can include religious gatherings, prayers and teachings."
                        data-am="መውሊድ የነቢዩን ሙሐመድ ልደት የሚያስታውስ ሲሆን በሃይማኖታዊ ስብሰባዎችና በጸሎት ይከበራል።">
                         Mawlid commemorates the birth of Prophet Muhammad. Observances can include religious gatherings, prayers and teachings.
                     </p>
-
-                    <div class="extra" data-en="Religious observance • Variable date" data-am="ሃይማኖታዊ በዓል • ቀኑ ይለያያል">
-                        Religious observance • Variable date
-                    </div>
+                    <div class="extra" data-en="Religious observance • Variable date" data-am="ሃይማኖታዊ በዓል • ቀኑ ይለያያል">Religious observance • Variable date</div>
                 </div>
             </article>
-
-            <!-- NO RESULTS -->
 
             <div class="no-results" id="noResults">
                 <div>🔎</div>
@@ -987,8 +826,6 @@ footer p {
         </div>
     </section>
 
-    <!-- IMPORTANT NOTE -->
-
     <div class="note">
         <strong data-en="Important date information:"
                 data-am="አስፈላጊ የቀን መረጃ፦">
@@ -1002,8 +839,6 @@ footer p {
     </div>
 
 </main>
-
-<!-- FOOTER -->
 
 <footer>
     <div class="footer-logo">ETHIO CALENDAR</div>
@@ -1023,16 +858,11 @@ footer p {
 </footer>
 
 <script>
-
-// CURRENT YEAR
 document.getElementById("year").textContent = new Date().getFullYear();
-
-// FILTER SYSTEM
 
 let selectedCategory = "all";
 
 function setFilter(category, button) {
-
     selectedCategory = category;
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -1045,7 +875,6 @@ function setFilter(category, button) {
 }
 
 function filterHolidays() {
-
     const search = document.getElementById("searchInput")
         .value.toLowerCase().trim();
 
@@ -1054,7 +883,6 @@ function filterHolidays() {
     let visible = 0;
 
     cards.forEach(card => {
-
         const categories = card.dataset.category.split(" ");
         const keywords = card.dataset.search.toLowerCase();
         const text = card.innerText.toLowerCase();
@@ -1084,21 +912,16 @@ function filterHolidays() {
             : " በዓላት");
 }
 
-// LANGUAGE SYSTEM
-
 let currentLanguage = "en";
 
 function toggleLanguage() {
-
     currentLanguage = currentLanguage === "en" ? "am" : "en";
 
     document.documentElement.lang = currentLanguage;
 
     document.querySelectorAll("[data-en][data-am]").forEach(element => {
-
         element.textContent =
             element.getAttribute("data-" + currentLanguage);
-
     });
 
     const searchInput = document.getElementById("searchInput");
@@ -1111,7 +934,27 @@ function toggleLanguage() {
 
     filterHolidays();
 }
+</script>
 
+<!-- PWA SERVICE WORKER REGISTRATION -->
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(registration => {
+                console.log(
+                    "ETHIO CALENDAR PWA ready!",
+                    registration.scope
+                );
+            })
+            .catch(error => {
+                console.error(
+                    "PWA registration failed:",
+                    error
+                );
+            });
+    });
+}
 </script>
 
 </body>
