@@ -115,6 +115,17 @@ button {
     color: #b9b7a8;
 }
 
+/* NEW CREATOR NAME */
+
+.logo-text small {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+    font-family: 'Outfit', sans-serif;
+}
+
 .nav-links {
     display: flex;
     align-items: center;
@@ -672,6 +683,11 @@ footer p {
         font-size: 8px;
     }
 
+    .logo-text small {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
     .hero-buttons {
         flex-direction: column;
         align-items: stretch;
@@ -723,6 +739,7 @@ a:focus-visible {
         <div class="logo-text">
             <h2>ETHIO</h2>
             <p>CALENDAR</p>
+            <small>Created by Daniel Tesfaye</small>
         </div>
     </a>
 
@@ -815,17 +832,11 @@ a:focus-visible {
             TODAY IN ETHIOPIA
         </p>
 
-        <div class="date-day" id="ethDay">
-            --
-        </div>
+        <div class="date-day" id="ethDay">--</div>
 
-        <div class="date-month" id="ethMonth">
-            Loading...
-        </div>
+        <div class="date-month" id="ethMonth">Loading...</div>
 
-        <div class="date-year" id="ethYear">
-            Ethiopian Year
-        </div>
+        <div class="date-year" id="ethYear">Ethiopian Year</div>
 
         <div class="date-divider"></div>
 
@@ -842,11 +853,8 @@ a:focus-visible {
 <section class="section" id="features">
 
     <div class="section-heading">
-
         <p data-i18n="featureEyebrow">DISCOVER OUR FEATURES</p>
-
         <h2 data-i18n="featureHeading">More Than Just a Calendar</h2>
-
     </div>
 
     <div class="features">
@@ -861,17 +869,13 @@ a:focus-visible {
         </div>
 
         <a href="holidays.html" class="feature-card">
-
             <div class="feature-icon">✨</div>
-
             <h3 data-i18n="importantDates">Important Dates</h3>
-
             <p data-i18n="importantDescription">
                 Discover Ethiopian celebrations,
                 national holidays and cultural events.
                 Explore all Ethiopian holidays.
             </p>
-
         </a>
 
         <div class="feature-card">
@@ -919,11 +923,8 @@ a:focus-visible {
 <section class="section month-section" id="months">
 
     <div class="section-heading">
-
         <p data-i18n="monthEyebrow">THE UNIQUE ETHIOPIAN SYSTEM</p>
-
         <h2 data-i18n="monthHeading">Thirteen Months of Beauty</h2>
-
     </div>
 
     <div class="month-grid">
@@ -984,12 +985,10 @@ a:focus-visible {
     </p>
 
     <div class="footer-links">
-
         <a href="index.html" data-i18n="home">Home</a>
         <a href="calendar.html" data-i18n="calendar">Calendar</a>
         <a href="converter.html" data-i18n="convert">Converter</a>
         <a href="holidays.html" data-i18n="holidays">Holidays</a>
-
     </div>
 
     <p id="copyright">
