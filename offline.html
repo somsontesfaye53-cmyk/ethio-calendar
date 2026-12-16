@@ -1,1 +1,99 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064e3b">
+    <title>ETHIO CALENDAR | Offline</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            color: #f5e7c0;
+            background: linear-gradient(145deg, #021c15, #064e3b, #02291f);
+        }
+
+        .container {
+            max-width: 500px;
+        }
+
+        .symbol {
+            font-size: 75px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #e7c779;
+            font-size: 32px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            line-height: 1.8;
+            color: #e5e7eb;
+            margin-bottom: 25px;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: 1px solid #e7c779;
+            border-radius: 30px;
+            background: #e7c779;
+            color: #064e3b;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: transparent;
+            color: #e7c779;
+        }
+
+        .footer {
+            margin-top: 35px;
+            font-size: 12px;
+            color: #b8c9bf;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="symbol">✥</div>
+
+        <h1>ETHIO CALENDAR</h1>
+
+        <p>
+            You are currently offline.
+            Your Ethiopian calendar experience
+            will be ready when your internet connection returns.
+        </p>
+
+        <button onclick="window.location.reload()">
+            Try Again
+        </button>
+
+        <div class="footer">
+            TIME ROOTED IN TRADITION
+            <br>
+            © ETHIO CALENDAR
+        </div>
+    </div>
+</body>
+</html>
